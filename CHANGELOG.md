@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 - 2026-12-16
+
+- Restore conditional form previews by keeping native initialization scripts with the widget during Elementor editing.
+- Preserve frontend initialization and saved settings.
+
 ## 0.1.3 - 2026-11-23
 
 - Apply explicit Sub-input gap values to 2.5-theme Name fields, including single-part wrappers and multipart input spacing.

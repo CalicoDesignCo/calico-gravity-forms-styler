@@ -2,7 +2,15 @@
 
 Style an existing Gravity Form through an Elementor widget, with separate designs per widget and individual field overrides. Elementor Pro is not required.
 
-**Version: 0.1.3.** Local WordPress and Elementor integration checks use a Gravity Forms test double. This plugin does not promise styling access to every third-party form component.
+**Version 0.1.4** Local WordPress and Elementor integration checks use a Gravity Forms test double. This plugin does not promise styling access to every third-party form component.
+
+## 0.1.4 preview fix
+
+Fixes blank Elementor previews for Gravity Forms with conditional logic. The widget now keeps Gravity Forms’ initialization scripts alongside the form in the editor. Public form behavior and saved widget settings stay unchanged.
+
+Verified with Elementor 4.3.2 and Gravity Forms 3.3.0 in desktop, tablet and mobile previews. Conditional fields also switched correctly on the public page. No forms were submitted.
+
+Install calico-gravity-forms-styler.zip from Assets or use WordPress Updates on installations with the GitHub updater. Refresh any open Elementor editor after updating.
 
 ## Features
 

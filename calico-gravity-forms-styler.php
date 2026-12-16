@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Calico Gravity Forms Styler for Elementor
  * Description: Elementor styling controls for native Gravity Forms, including individual field overrides.
- * Version: 0.1.3
+ * Version: 0.1.4
  * Author: Calico
  * Requires at least: 6.5
  * Requires PHP: 7.4
@@ -15,7 +15,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CGFS_VERSION', '0.1.3' );
+define( 'CGFS_VERSION', '0.1.4' );
 define( 'CGFS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CGFS_URL', plugin_dir_url( __FILE__ ) );
 
