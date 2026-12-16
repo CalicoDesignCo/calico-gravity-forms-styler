@@ -294,7 +294,16 @@ final class CGFS_Widget extends \Elementor\Widget_Base {
         CGFS_Plugin::enqueue_form( $id, $ajax );
         $theme = in_array( $settings['form_theme'] ?? '', [ 'orbital', 'gravity-theme' ], true ) ? $settings['form_theme'] : null;
         // Render first so theme-specific assets requested by Gravity Forms are also queued.
-        $markup = gravity_form( $id, 'yes' === ( $settings['show_title'] ?? '' ), 'yes' === ( $settings['show_description'] ?? '' ), false, null, $ajax, 0, false, $theme );
+        // Elementor can render the widget in the parent editor after its footer,
+        // then insert the returned markup into the preview iframe. Keep Gravity
+        // Forms' native init scripts with that markup instead of in another window.
+        $inline_init = static function () { return false; };
+        if ( $editor ) { add_filter( 'gform_init_scripts_footer', $inline_init, PHP_INT_MAX ); }
+        try {
+            $markup = gravity_form( $id, 'yes' === ( $settings['show_title'] ?? '' ), 'yes' === ( $settings['show_description'] ?? '' ), false, null, $ajax, 0, false, $theme );
+        } finally {
+            if ( $editor ) { remove_filter( 'gform_init_scripts_footer', $inline_init, PHP_INT_MAX ); }
+        }
         // Late-loaded templates/popups may be discovered after wp_head. Print queued styles once.
         if ( did_action( 'wp_head' ) && ! wp_doing_ajax() ) {
             $styles = wp_styles();
